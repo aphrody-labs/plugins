@@ -1,0 +1,21 @@
+{
+  "name": "aphrody-kit",
+  "displayName": "Aphrody Kit",
+  "version": "2026.11.0",
+  "description": "Unified Antigravity plugin merging bun-upstream-kit, webkit-upstream-kit, jetstream-benchmark-kit, zerocopy-upstream-kit, and heretic (36 kit skills, 5 Impeccable subagents, consolidated rules, and lifecycle hooks).",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Review this Rust or Bun change against upstream zerocopy, Bun, and WebKit engineering standards",
+    "Run and benchmark JS/Wasm or native engines with JetStream, RAMification, or hyperfine",
+    "Audit a web or GPUI interface with the Impeccable review and motion subagents"
+  ],
+  "author": {
+    "name": "aphrody-labs",
+    "url": "https://github.com/aphrody-labs/aphrody-plugins"
+  },
+  "homepage": "https://github.com/aphrody-labs/aphrody-plugins",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aphrody-labs/aphrody-plugins"
+  }
+}

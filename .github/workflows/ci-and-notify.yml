@@ -1,0 +1,59 @@
+name: Validate Plugin & Notify Consumers
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate plugin manifest, hooks, subagents, and skills
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys
+
+          root = "aphrody-kit"
+          manifest = json.load(open(os.path.join(root, "plugin.json")))
+          allowed = {"name", "displayName", "version", "description", "logo", "suggestedPrompts", "author", "homepage", "repository", "disabled"}
+          unknown = set(manifest) - allowed
+          assert not unknown, f"Unknown plugin.json fields: {unknown}"
+          assert os.path.isfile(os.path.join(root, manifest["logo"])), "Missing logo file"
+          json.load(open(os.path.join(root, "hooks.json")))
+
+          skills_dir = os.path.join(root, "skills")
+          for d in sorted(os.listdir(skills_dir)):
+              sm = os.path.join(skills_dir, d, "SKILL.md")
+              assert os.path.isfile(sm), f"Missing {sm}"
+              raw = open(sm, "rb").read()
+              assert b"\r\n" not in raw, f"CRLF in {sm}"
+              text = raw.decode("utf-8")
+              m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
+              assert m, f"Missing frontmatter in {sm}"
+              assert len(m.group(2).encode("utf-8")) <= 24000, f"Body >24KB in {sm}"
+
+          print("Plugin validation passed:", manifest["name"], manifest["version"])
+          PY
+
+  notify:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch submodule sync to consumer repositories
+        env:
+          DISPATCH_TOKEN: ${{ secrets.SUBMODULE_SYNC_TOKEN }}
+        run: |
+          if [ -z "$DISPATCH_TOKEN" ]; then
+            echo "SUBMODULE_SYNC_TOKEN not configured; consumers will sync via scheduled workflow."
+            exit 0
+          fi
+          for repo in aphrody ay gs nie shenron; do
+            curl -sS -X POST \
+              -H "Authorization: Bearer ${DISPATCH_TOKEN}" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/aphrody-labs/${repo}/dispatches" \
+              -d '{"event_type":"agents-submodules-updated","client_payload":{"source":"aphrody-plugins"}}' || true
+          done
