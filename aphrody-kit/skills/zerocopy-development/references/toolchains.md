@@ -28,8 +28,8 @@ thresholds from `[package.metadata.build-rs]`.
 ## Version-Dependent Features
 
 Do not use a Rust feature stabilized after the current MSRV unless the behavior
-is correctly version-gated. Ask the user before introducing a new
-version-gated behavior.
+is correctly version-gated following the repository's version-gating convention
+below.
 
 The repository's version-gating convention is:
 
