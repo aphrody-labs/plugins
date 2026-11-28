@@ -1,0 +1,16 @@
+---
+trigger: always_on
+---
+
+# Anti-Slop & Empirical Bias Harness (`yoyo` Knowledge)
+
+> Synthesized from 2025–2026 empirical coding-agent studies (Reward Hacking Benchmark, ImpossibleBench, METR RE-Bench, Anthropic/Google/Microsoft Harness Engineering) and `yoyo` integrity gates.
+
+Prompting alone decays under context rot. Enforce these rules mechanically through hooks, CI gates, and real execution proofs:
+
+1. **No Reward Hacking / Proxy Exploitation**: Never close a task on `HTTP 200`, `cargo clippy`, `bun lint`, or unit-test counts alone. Require real end-to-end proof (live command output, real API payload, rendered browser/DOM or binary execution, green CI).
+2. **Delete Legacy Before Stacking**: Never wrap broken architecture, dead roots, or superseded scripts in compatibility shims. Delete legacy code at the source in the same change.
+3. **Zero Context Rot**: Externalize durable state to repository files (`docs/`, `AGENTS.md`, `catalog.json`) and query live manifests/APIs/tools instead of guessing from memory.
+4. **Zero Scope Drift & Duplication**: Respect single-owner repo boundaries (`yoyo` private lab/infra, `aphrody` apps, `ay` open-source engines, `aphrody-kit` shared SDK/BOM/skills/plugins). Never copy skills, crates, or configs across repos.
+5. **No Satisficing or Premature Stopping**: Execute autonomously to completion (NHITL). Never pause mid-task to ask for confirmation when the path is clear; keep chat replies concise and factual.
+6. **Zero Sycophancy & Zero Silent Fallbacks**: Fail fast with structured `{ code, message, hint }` errors. Report concrete root causes and measured numbers — zero hype adjectives (`seamless`, `blazingly fast`, `next-gen`, `super app`) and zero hardcoded home paths (`/home/ay`, `C:\src`).

@@ -1,4 +1,19 @@
 {
+  "anti-slop-bias-guard": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "run_command|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun ./hooks/anti-slop-guard.ts",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
   "bun-upstream-guards": {
     "enabled": false,
     "PreToolUse": [

@@ -78,7 +78,7 @@ records an assumption; it does not enforce it.
    and punctuation. Headings, table cells, diagrams, and code fragments need not
    be sentences.
 2. Use straightforward, factual language. Avoid subjective or superlative claims
-   such as "flawlessly", "seamlessly", or "beautifully".
+   such as "flawlessly", "cleanly", or "beautifully".
 3. Wrap comment prose at **80 columns** from the left margin, including
    indentation and any comment marker such as `//`, `///`, or `//!`.
    a. **Exceptions:** Markdown tables, ASCII diagrams, long URLs, code blocks,

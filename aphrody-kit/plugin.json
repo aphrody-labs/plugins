@@ -2,7 +2,7 @@
   "name": "aphrody-kit",
   "displayName": "Aphrody Kit",
   "version": "2026.11.0",
-  "description": "Unified Antigravity plugin fusing bun-upstream, webkit-upstream, jetstream-benchmark, zerocopy, heretic, cloudflare (24 skills + Workers rules + Cloudflare MCP), and chrome-devtools (6 skills): 66 skills, 5 Impeccable subagents, 2 rules, 2 hooks, and Cloudflare MCP.",
+  "description": "Antigravity plugin fusing bun-upstream, webkit-upstream, jetstream, zerocopy, heretic, yoyo anti-slop/bias harness, cloudflare (24 skills + Workers rules + MCP), and chrome-devtools (6 skills): 66 skills, 5 Impeccable subagents, 3 rules, 3 hooks, and Cloudflare MCP.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Review this Rust or Bun change against upstream zerocopy, Bun, and WebKit engineering standards",
