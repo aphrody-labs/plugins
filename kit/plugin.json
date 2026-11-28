@@ -1,6 +1,6 @@
 {
-  "name": "aphrody-kit",
-  "displayName": "Aphrody Kit",
+  "name": "kit",
+  "displayName": "Kit",
   "version": "2026.11.0",
   "description": "Antigravity plugin fusing bun-upstream, webkit-upstream, jetstream, zerocopy, heretic, yoyo anti-slop/bias harness, cloudflare (24 skills + Workers rules + MCP), and chrome-devtools (6 skills): 66 skills, 5 Impeccable subagents, 3 rules, 3 hooks, and Cloudflare MCP.",
   "logo": "assets/logo.svg",
@@ -13,9 +13,9 @@
     "name": "aphrody-labs",
     "url": "https://github.com/aphrody-labs/aphrody-plugins"
   },
-  "homepage": "https://github.com/aphrody-labs/aphrody-plugins",
+  "homepage": "https://github.com/aphrody-labs/plugins",
   "repository": {
     "type": "git",
-    "url": "https://github.com/aphrody-labs/aphrody-plugins"
+    "url": "https://github.com/aphrody-labs/plugins"
   }
 }
