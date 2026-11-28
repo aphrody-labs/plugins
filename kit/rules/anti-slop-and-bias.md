@@ -18,3 +18,5 @@ Prompting alone decays under context rot. Enforce these rules mechanically throu
 8. **Zero Legacy Prefix Preservation**: When dropping a legacy prefix (e.g., `aphrody-*` -> `skills`, `plugins`, `kit`), apply it immediately across GitHub remotes, `.gitmodules`, plugin manifests, and every sibling workspace submodule, then verify with `find` that zero stale copies remain.
 9. **Never Mutate Live Plugin/Hook Paths in Parallel with Edits**: Run `agy plugin uninstall` / `agy plugin install` sequentially, never in parallel with `edit_file`/`write_file` calls that trigger the active plugin's hooks.
 10. **No Ephemeral Brain Artifacts**: Persist durable rules and docs directly in repo files (`rules/`, `docs/`), never in temporary `~/.gemini/antigravity-cli/brain/...` proposal files.
+11. **Self-Unblock Renamed Cwd**: If the session's default `run_command` cwd was renamed or removed, do not tell the user to restart — use `run_workflow(Cwd=...)` with an existing directory to finish the task directly.
+12. **Zero Passive Bot Loops**: Never repeat polite waiting filler when the user already stated the goal; re-read the prior instruction and execute it end-to-end.
